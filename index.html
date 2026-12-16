@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Local</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name">Nexus</span>
+                </div>
+                <button class="icon-btn" id="new-chat-btn" title="Nouvelle discussion">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">OUTILS ACTIFS</p>
+                <div class="module-list">
+                    <label class="module-item">
+                        <input type="checkbox" checked id="mod-rag">
+                        <span class="module-dot"></span>
+                        <span>Documents</span>
+                    </label>
+                    <label class="module-item">
+                        <input type="checkbox" checked id="mod-files">
+                        <span class="module-dot"></span>
+                        <span>Fichiers locaux</span>
+                    </label>
+                    <label class="module-item">
+                        <input type="checkbox" checked id="mod-python">
+                        <span class="module-dot"></span>
+                        <span>Analyse Python</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-section flex-grow">
+                <p class="section-label">DISCUSSIONS</p>
+                <div class="history-list" id="history-list"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-pill">
+                    <span class="status-indicator" id="status-dot"></span>
+                    <span id="status-text">Connexion...</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <button class="icon-btn" id="toggle-sidebar" title="Afficher/Masquer le panneau">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M9 3v18"/>
+                    </svg>
+                </button>
+                <span class="topbar-title">Nexus Local</span>
+                <div class="spacer"></div>
+            </header>
+
+            <div class="chat-viewport" id="chat-viewport">
+                <div class="chat-container" id="chat-container">
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="welcome-orb"></div>
+                        <h1>Comment puis-je vous aider ?</h1>
+                        <p>Posez une question ou déposez un fichier pour l'analyser directement.</p>
+
+                        <div class="quick-prompts">
+                            <button class="prompt-card" data-prompt="Analyse les données de mon fichier CSV et donne-moi les statistiques clés.">
+                                <span class="prompt-title">Analyser un dataset</span>
+                                <span class="prompt-desc">Statistiques et synthèse CSV</span>
+                            </button>
+                            <button class="prompt-card" data-prompt="Résume les points essentiels des documents de mon espace.">
+                                <span class="prompt-title">Résumer mes documents</span>
+                                <span class="prompt-desc">Recherche dans vos fichiers</span>
+                            </button>
+                            <button class="prompt-card" data-prompt="Écris un script Python propre pour automatiser le nettoyage de données.">
+                                <span class="prompt-title">Générer du code</span>
+                                <span class="prompt-desc">Script Python prêt à l'emploi</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="composer-wrapper">
+                <div class="composer-box" id="composer-box">
+                    <div class="attachments-bar" id="attachments-bar"></div>
+                    <textarea id="prompt-input" rows="1" placeholder="Écrivez votre message..."></textarea>
+                    <div class="composer-toolbar">
+                        <label class="tool-btn" title="Joindre un fichier">
+                            <input type="file" id="file-upload" hidden multiple>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                            </svg>
+                            <span>Joindre</span>
+                        </label>
+                        <button class="send-btn" id="send-btn" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
